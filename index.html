@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+ <html lang="fr">
+ <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Inscription</title>
+     <link rel="stylesheet" href="css/style.css">
+     <link rel="icon" type="image/jpg" href="img/logo.png">
+     <meta name="description" content="Page d'inscription pour créer un compte SchoolCraft. Veuillez remplir le formulaire pour vous inscrire.">
+
+ </head>
+<style>
+    #error-msg { color: red; display: none; font-weight: bold; }
+    #error-msg.show { display: block; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.querySelector("form");
+    const msg = document.getElementById("error-msg");
+    
+    // Récupérer le message d'erreur du paramètre GET
+    const urlParams = new URLSearchParams(window.location.search);
+    const errorMsg = urlParams.get('error');
+    
+    if (errorMsg) {
+        msg.textContent = decodeURIComponent(errorMsg);
+        msg.classList.add("show");
+    }
+
+    form.addEventListener("submit", function(e) {
+        const pass = document.getElementById("pass").value;
+        const comf = document.getElementById("comf").value;
+
+        if (pass !== comf) {
+            e.preventDefault();
+            msg.textContent = "Les mots de passe ne correspondent pas.";
+            msg.classList.add("show");
+        }
+    });
+});
+</script>
+<body class="background-image">
+    <div class="page-container">
+        <header>
+            <nav class="navbar" aria-label="Navigation principale">
+                <ul class="navbar-list">
+                    <li class="navbar-item"><a href="index.html" class="navbar-link" aria-current="page">Inscription</a></li>
+                    <li class="navbar-item"><a href="login.php" class="navbar-link">Connexions</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <section class="contact-form" style="margin-top: 197px;">
+                <form action="/php/inscri.php" method="post">
+                    <h2 style="text-align: center;">S'inscrire</h2>
+                    <div class="form-group">
+                    <label for="nom">Nom :</label>
+                    <input type="text" id="nom" name="nom" maxlength="50"
+                    placeholder="Entrez votre nom (ex. Dupont)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom :</label>
+                        <input type="text" id="prenom" name="prenom" maxlength="50"
+                            placeholder="Entrez votre prénom (ex. Jean)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email ou téléphone:</label>
+                        <input type="email" id="email" name="email"
+                            placeholder="Entrez votre adresse email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">pseudo :</label>
+                        <input type="text" id="username" name="username" maxlength="50"
+                            placeholder="Entrez votre identifiant" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pass">Mot de passe :</label>
+                        <input type="password" id="pass" name="pass" maxlength="50"
+                            placeholder="Entrez votre mot de passe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comf">Confirmation du mot de passe :</label>
+                        <input type="password" id="comf" name="comf" maxlength="50"
+                            placeholder="Confirmez votre mot de passe" required>
+                    </div>
+
+                    <p id="error-msg"></p>
+                    <div class="form-group">
+                    <input type="submit" value="Envoyer" class="btn-primary">
+                    </div>
+                </form>
+            </section>
+        </main>
+    <footer>
+        <p>&copy; 2025 Schoolife. Tous droits réservés.</p>
+    </footer>
+    </div>
+</body>
+</html>

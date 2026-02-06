@@ -1,0 +1,110 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "message": "salut",
+        "created_at": "17:35:30"
+    },
+    {
+        "id": 2,
+        "username": "lcarette@francoisdesales.be",
+        "message": "helloooo",
+        "created_at": "19:01:27"
+    },
+    {
+        "id": 6,
+        "username": "lcarette1@francoisdesales.be",
+        "message": "MDRRRRRRRRR",
+        "created_at": "19:09:57"
+    },
+    {
+        "id": 7,
+        "username": "scossu@francoisdesales.be",
+        "message": "C\u2019est trop bien pur\u00e9e",
+        "created_at": "20:14:40"
+    },
+    {
+        "id": 8,
+        "username": "nicolas",
+        "message": "salut",
+        "created_at": "23:21:34"
+    },
+    {
+        "id": 9,
+        "username": "admin",
+        "message": "salut",
+        "created_at": "08:36:54"
+    },
+    {
+        "id": 10,
+        "username": "theo",
+        "message": "wsh",
+        "created_at": "09:22:50"
+    },
+    {
+        "id": 11,
+        "username": "Le_bousseux",
+        "message": "yo le chat",
+        "created_at": "09:42:48"
+    },
+    {
+        "id": 13,
+        "username": "theo",
+        "message": "je suis gay",
+        "created_at": "09:48:47"
+    },
+    {
+        "id": 14,
+        "username": "Boss",
+        "message": "Ca dit quoi ici ?",
+        "created_at": "10:02:23"
+    },
+    {
+        "id": 15,
+        "username": "theo",
+        "message": "wsh",
+        "created_at": "10:27:28"
+    },
+    {
+        "id": 16,
+        "username": "Ferlouz",
+        "message": "Envoyer le devoir pls",
+        "created_at": "10:32:13"
+    },
+    {
+        "id": 17,
+        "username": "Daous",
+        "message": "Toz",
+        "created_at": "10:39:00"
+    },
+    {
+        "id": 18,
+        "username": "Ferlouz",
+        "message": "il est ou ?",
+        "created_at": "11:07:52"
+    },
+    {
+        "id": 19,
+        "username": "Ferlouz",
+        "message": "toz toi m\u00eame sale arabe de merde",
+        "created_at": "11:10:41"
+    },
+    {
+        "id": 20,
+        "username": "Daous",
+        "message": "OWH J'SUIS CHOQUEE DU CULOTTTT",
+        "created_at": "08:46:15"
+    },
+    {
+        "id": 21,
+        "username": "Boss",
+        "message": "Test du chat :)",
+        "created_at": "08:38:01"
+    },
+    {
+        "id": 22,
+        "username": "admin",
+        "message": "Salut",
+        "created_at": "01:06:14"
+    }
+]

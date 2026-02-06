@@ -1,0 +1,1206 @@
+/*
+  === SchoolCraft CSS Clean & Modern (corrigé & optimisé) ===
+  Ce fichier définit l'ensemble du style du site SchoolCraft.
+  Chaque section est commentée pour faciliter la compréhension et la modification.
+  Les variables CSS (dans :root) permettent d'harmoniser les couleurs et les effets.
+*/
+:root {
+  --accent: #52da40; /* Couleur orange principale */
+  --accent-dark: #52da40; /* Variante foncée de l'orange */
+  --accent-light: #52da40; /* Variante claire de l'orange */
+  --bg-dark: #232526; /* Fond sombre général */
+  --bg-card: rgba(34,34,34,0.93); /* Fond des cartes et sections */
+  --text-main: #fff; /* Texte principal */
+  --text-light: #f5f5f5; /* Texte secondaire */
+  --radius: 12px; /* Rayon de bordure standard */
+}
+
+/*
+  Assure que le body et le html occupent toute la hauteur de la page.
+  Permet un layout flexible et centré verticalement.
+*/
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Conteneur principal pour le contenu de la page.
+  Permet de gérer le header, le main et le footer facilement.
+*/
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Assure que le conteneur occupe toute la hauteur de la fenêtre */
+}
+
+/*
+  Style pour l'image de fond du site.
+  Utilise un dégradé sombre pour améliorer la lisibilité du contenu.
+*/
+body.background-image {
+  position: absolute; /* Fixe l'image en arrière-plan */
+  top: 0;
+  left: 0;
+  width: 100vw; /* Couvre toute la largeur de la fenêtre */
+  height: 100vh; /* Couvre toute la hauteur de la fenêtre */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/img/background.avif'); /* Ajoute un dégradé semi-transparent sur l'image */
+  background-attachment: fixed;
+  background-size: cover; /* L'image couvre tout l'écran */
+  background-repeat: no-repeat; /* Pas de répétition de l'image */
+  background-position: center; /* Centrage de l'image */
+  z-index: -1; /* Place l'image derrière tout le contenu */
+  filter: brightness(1); /* Luminosité normale */
+  animation: background-fade 15s infinite alternate; /* Animation fluide pour la luminosité */
+}
+
+/*
+  Animation subtile pour le background (effet de luminosité).
+*/
+@keyframes background-fade {
+  0% {
+    filter: brightness(0.9); /* Plus sombre au début */
+  }
+  50% {
+    filter: brightness(1.1); /* Plus lumineux au milieu */
+  }
+  100% {
+    filter: brightness(0.9); /* Retour à sombre */
+  }
+}
+
+/*
+  Style général pour la barre de navigation (navbar).
+  Fond semi-transparent, ombre, sticky en haut de la page.
+*/
+.navbar {
+  background: rgba(51,51,51,0.9); /* Couleur de fond semi-transparente */
+  padding: 15px 0; /* Espacement vertical */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Ombre pour un effet moderne */
+  position: sticky; /* Navbar fixe en haut lors du défilement */
+  top: 0;
+  z-index: 10; /* Place la navbar au-dessus des autres éléments */
+}
+
+/*
+  Liste des liens de navigation, centrée et espacée.
+*/
+.navbar-list {
+  list-style: none; /* Supprime les puces des listes */
+  margin: 0;
+  padding: 0;
+  display: flex; /* Disposition horizontale */
+  justify-content: center; /* Centre les éléments horizontalement */
+  gap: 25px; /* Espacement entre les éléments */
+}
+
+/*
+  Élément individuel de la navbar.
+*/
+.navbar-item {
+  display: inline-block; /* Affiche les éléments en ligne */
+}
+
+/*
+  Lien de navigation : couleur, padding, effet au survol.
+*/
+.navbar-link {
+  color: var(--text-main); /* Couleur du texte */
+  text-decoration: none; /* Supprime le soulignement */
+  font-size: 18px; /* Taille de police */
+  font-family: 'Arial',sans-serif; /* Police utilisée */
+  padding: 10px 20px; /* Espacement interne */
+  border-radius: 5px; /* Coins arrondis */
+  transition: background 0.3s, color 0.3s; /* Animation fluide au survol */
+}
+
+.navbar-link:hover {
+  background: #575757; /* Couleur de fond au survol */
+  color: #fff; /* Couleur du texte au survol */
+}
+
+/*
+  Lien actif de la navbar (page courante).
+*/
+.navbar-link[aria-current="page"], .navbar-link.active {
+  background: var(--accent);
+  color: #fff !important;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.2);
+}
+
+/*
+  Bouton de déconnexion dans la navbar (aligné à droite)
+  Utilise la classe .logout-btn pour un style accentué et moderne
+*/
+.navbar-logout {
+  margin-left: auto !important;
+}
+
+.logout-btn {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 17px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.15);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin-left: 18px;
+  display: inline-block;
+}
+.logout-btn:hover, .logout-btn:focus {
+  background: var(--accent-dark);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255,152,0,0.25);
+  text-decoration: none;
+}
+
+/*
+  Style pour la section Minecraft.
+  Fond rouge pour démarquer cette section.
+*/
+.minecraft {
+  background: red !important;
+  color: #fff;                        /* Texte blanc */
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  max-width: 900px;
+  margin: 30px auto;                  /* Centré avec marges */
+  padding: 30px 24px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.minecraft h1 {
+  font-size: 3rem; /* Taille du titre */
+  margin-bottom: 15px; /* Réduction de l'espacement sous le titre */
+  margin-top: -50px; /* Ajout d'une marge supérieure négative pour remonter */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); /* Ombre pour le texte */
+}
+
+.minecraft h2, .minecraft h3 {
+  color: #ff9800;                      /* Titres orange Minecraft */
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.minecraft ul, .minecraft ol {
+  text-align: left;
+  margin-left: 2em;
+  margin-bottom: 18px;
+}
+
+.minecraft img {
+  max-width: 15%; /* Assure que l'image ne dépasse pas la largeur de son conteneur */
+  height: auto; /* Garde les proportions de l'image */
+  border-radius: 10px; /* Coins arrondis pour l'image */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre pour un effet moderne */
+  margin-top: -50px; /* Espacement au-dessus de l'image */
+  margin-bottom: 75px; /* Espacement sous l'image */
+}
+
+.minecraft p {
+  margin-bottom: 18px;
+}
+
+/*
+  Style pour la section hero (accueil).
+  Présente le contenu principal et les appels à l'action.
+*/
+.hero {
+  text-align: center; /* Centre le texte */
+  color: var(--text-main); /* Couleur du texte */
+  padding: 80px 20px 40px 20px; /* Espacement interne */
+}
+
+.hero h1 {
+  font-size: 2.7rem; /* Taille du titre */
+  margin-bottom: 15px; /* Réduction de l'espacement sous le titre */
+  margin-top: -30px; /* Ajout d'une marge supérieure négative pour remonter */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); /* Ombre pour le texte */
+}
+
+.hero p {
+  font-size: 1.3rem; /* Taille du texte */
+  margin-bottom: 20px; /* Réduction de l'espacement sous le paragraphe */
+  line-height: 1.6; /* Hauteur de ligne */
+}
+
+.hero img {
+  max-width: 15%; /* Assure que l'image ne dépasse pas la largeur de son conteneur */
+  height: auto; /* Garde les proportions de l'image */
+  border-radius: 10px; /* Coins arrondis pour l'image */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre pour un effet moderne */
+  margin-top: -50px; /* Espacement au-dessus de l'image */
+  margin-bottom: 75px; /* Espacement sous l'image */
+}
+
+/*
+  Style pour les boutons principaux du site.
+  Utilise la couleur d'accentuation avec un effet au survol.
+*/
+.btn-primary {
+  display: inline-block;
+  background: var(--accent); /* Couleur du bouton */
+  color: #fff; /* Couleur du texte */
+  text-decoration: none; /* Supprime le soulignement */
+  padding: 15px 30px; /* Espacement interne */
+  font-size: 1.2rem; /* Taille du texte */
+  border-radius: 5px; /* Coins arrondis */
+  transition: background 0.3s ease, transform 0.2s ease; /* Animation fluide */
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark); /* Couleur au survol */
+  transform: scale(1.05); /* Légère mise en avant */
+}
+
+/*
+  Le main prend tout l'espace disponible entre le header et le footer.
+  Permet un contenu fluide et adaptable.
+*/
+main {
+  flex: 1; /* Étend le main pour occuper l'espace restant */
+}
+
+/*
+  Style pour le footer (pied de page).
+  Toujours en bas, avec un fond sombre et du texte centré.
+*/
+footer {
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  color: #fff;
+  background: rgba(0,0,0,0.8); /* Fond semi-transparent */
+  padding: 20px 0;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+/*
+  Style pour le formulaire de contact.
+  Fond sombre, bords arrondis, ombre portée.
+*/
+.contact-form {
+  background: rgba(34, 34, 34, 0.85);
+  border-radius: 14px;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 48px 40px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  color: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.contact-form h2 {
+  margin-bottom: 18px;
+  font-size: 1.7em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.contact-form .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.contact-form label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 95%;
+  padding: 18px 16px;
+  border-radius: 7px;
+  border: none;
+  margin-bottom: 0;
+  font-size: 1.15em;
+  background: rgba(255,255,255,0.13);
+  color: #fff;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+
+.contact-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: rgba(255,255,255,0.18) url('data:image/svg+xml;utf8,<svg fill="%23ff9800" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 14px center/22px 22px;
+  border: 2px solid #ff9800;
+  color: #fff;
+  font-weight: 600;
+  padding-right: 44px;
+  cursor: pointer;
+  transition: border 0.2s, background 0.2s;
+}
+
+.contact-form select option {
+  background: #222;
+  color: #ff9800;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 0;
+}
+.contact-form select option:checked {
+  background: #ff9800;
+  color: #fff;
+}
+
+.contact-form select option[disabled] {
+  color: #bbb !important;
+  background: #333 !important;
+  font-style: italic;
+  cursor: not-allowed;
+}
+
+.contact-form select:focus {
+  border-color: #ffa726;
+  background-color: rgba(255,255,255,0.28);
+}
+
+.contact-form .contact-btn {
+  margin-top: 18px;
+}
+
+.contact-btn, .contact-form input[type="submit"] {
+  background: linear-gradient(90deg, #ff9800 60%, #ffb347 100%);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 16px 0;
+  width: 100%;
+  font-size: 1.18em;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.13);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+/* Boutons plus compacts pour download et contact */
+.download-btn,
+.contact-btn {
+  padding: 7px 0;
+  font-size: 1em;
+  border-radius: 6px;
+  width: auto;
+  min-width: 120px;
+  max-width: 100%;
+}
+
+.contact-btn:hover, .contact-form input[type="submit"]:hover {
+  background: linear-gradient(90deg, #e67c00 60%, #ff9800 100%);
+  box-shadow: 0 4px 16px rgba(255,152,0,0.18);
+  transform: scale(1.03);
+}
+
+.success-message,
+.error-message {
+  padding: 12px 18px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.success-message {
+  background: #4caf50;
+  color: #fff;
+}
+
+.error-message {
+  background: #e53935;
+  color: #fff;
+}
+
+/*
+  Style pour la section Minecraft spécifique.
+  Détails et informations sur les serveurs Minecraft.
+*/
+.minecraft-section {
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(34, 34, 34, 0.7);
+}
+
+.minecraft-section ul {
+  list-style-type: circle;
+  padding-left: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  margin: 16px auto;
+  max-width: 350px;
+  display: inline-block;
+  text-align: center; /* Correction du centrage pour la section Minecraft */
+}
+
+.minecraft-section ul li {
+  margin-bottom: 8px;
+  text-align: left; /* Aligne le texte à gauche dans les éléments de liste */
+}
+
+.minecraft-section ul li h3 {
+  margin: 10px 0 5px 0;
+  color: #aeea00;
+}
+
+.minecraft-section ul li img {
+  display: block;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.minecraft-section ol {
+  list-style-type: decimal;
+  padding-left: 30px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  margin: 16px auto;
+  max-width: 350px;
+  display: inline-block;
+  text-align: left;
+}
+
+.minecraft-section ol li {
+  margin-bottom: 8px;
+}
+
+/* --- Améliorations pour la lisibilité, l'espacement et le responsive --- */
+
+/* Ajout d'espace entre les sections principales */
+section {
+  margin-bottom: 40px;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 700px) {
+  .minecraft-section, .hero {
+    padding: 20px 5px;
+    font-size: 1rem;
+  }
+  .minecraft-section ul, .minecraft-section ol {
+    max-width: 98vw;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+  }
+  .minecraft-section ul li img {
+    max-width: 98vw;
+  }
+}
+
+/* Centrage des images dans les listes Minecraft */
+.minecraft-section ul li {
+  text-align: center;
+}
+.minecraft-section ul li img {
+  display: inline-block;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 800px;
+}
+
+/* Espacement entre les sections et titres */
+section h2 {
+  margin-top: 36px;
+  margin-bottom: 18px;
+}
+
+section h3 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+/* Amélioration de la lisibilité des listes */
+section ul, section ol {
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+section ul li, section ol li {
+  margin-bottom: 10px;
+  color: #f5f5f5;
+  font-size: 1.05em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-list {
+    flex-direction: column; /* Disposition verticale */
+    gap: 15px; /* Espacement réduit */
+  }
+
+  .hero h1 {
+    font-size: 2.5rem; /* Taille réduite pour petits écrans */
+  }
+
+  .hero p {
+    font-size: 1.2rem; /* Taille réduite pour petits écrans */
+  }
+
+  .btn-primary {
+    font-size: 1rem; /* Taille réduite pour petits écrans */
+    padding: 10px 20px;
+  }
+}
+
+/*
+  Style pour la section de téléchargement.
+  Présente les fichiers à télécharger avec des boutons clairs.
+*/
+.download-section {
+  background: rgba(34, 34, 34, 0.85);
+  border-radius: 14px;
+  max-width: 750px;
+  margin: 40px auto 32px auto;
+  padding: 32px 24px 24px 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  text-align: center;
+}
+
+.download-section h2 {
+  color: #ff9800;
+  margin-bottom: 18px;
+}
+
+.download-section p {
+  color: #fff;
+}
+
+.download-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+}
+
+.download-list li {
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  margin-bottom: 18px;
+  padding: 18px 12px 12px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  background: #ff9800;
+  color: #fff !important;
+  font-weight: bold;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1.1em;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.13);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.download-btn:hover {
+  background: #ffa726;
+  box-shadow: 0 4px 16px rgba(255,152,0,0.18);
+}
+
+.download-desc {
+  margin: 0 0 0 8px;
+  color: #e0e0e0;
+  font-size: 0.98em;
+  flex: 1;
+}
+
+.download-help {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 12px 10px;
+  color: #fff;
+  font-size: 1em;
+}
+.download-help a {
+  color: #ff9800;
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .download-section {
+    padding: 16px 2vw;
+    max-width: 98vw;
+  }
+  .download-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .download-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Style pour les messages d'erreur du formulaire de contact */
+.error-message {
+  background: #e53935;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+/*
+  Style pour les cartes de navigation de la page d'accueil.
+  Présente les différents serveurs et leurs caractéristiques.
+*/
+.home-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 40px auto 32px auto;
+  max-width: 900px;
+}
+
+/*
+  Nouveau style Minecraft pour les cartes serveurs.
+  Détails visuels pour chaque serveur.
+*/
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: #232526;
+  color: #fff;
+  font-size: 1.15em;
+  font-weight: 500;
+  border-radius: 0.75em;
+  border: 1.5px solid #ff9800;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.10);
+  padding: 48px 36px 36px 36px;
+  min-width: 340px;
+  min-height: 440px;
+  max-width: 440px;
+  margin: 0 8px;
+  text-decoration: none;
+  transition: box-shadow 0.18s, transform 0.15s, border-color 0.18s, background 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  background: #2d2d2d;
+  border-color: #ffb347;
+  box-shadow: 0 6px 18px rgba(255,179,71,0.13);
+  transform: translateY(-3px) scale(1.01);
+}
+.card .server-img {
+  margin-bottom: 16px;
+  border: 3px solid #ffb347;
+  border-radius: 10px;
+  background: #232526;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+}
+.card .server-type {
+  color: #ffb347;
+  font-size: 1.35em;
+  font-family: 'Press Start 2P', 'Arial', monospace;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 0 #222, 2px 2px 0 #ff9800;
+}
+.card p {
+  font-size: 1.08em;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.card ul {
+  margin-top: 18px;
+  font-size: 1em;
+  font-weight: 400;
+  text-align: left;
+  width: 100%;
+  padding-left: 18px;
+  list-style: square inside;
+}
+@media (max-width: 900px) {
+  .server-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .card {
+    min-width: 90vw;
+    max-width: 98vw;
+    padding: 32px 8vw 28px 8vw;
+  }
+}
+
+/*
+  Style spécifique pour les cartes de redirection (liens) sur la page d'accueil.
+  Utilisé pour les liens rapides vers d'autres sections.
+*/
+.home-cards .card {
+  min-width: 180px;
+  max-width: 260px;
+  min-height: 80px;
+  max-height: 120px;
+  font-size: 1.15em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  margin: 0 8px;
+  text-align: center;
+  background: #232526 !important;
+  border: 1.5px solid #ff9800 !important;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.10);
+  border-radius: 0.75em;
+  transition: box-shadow 0.18s, transform 0.15s, border-color 0.18s, background 0.18s;
+  text-decoration: none;
+}
+.home-cards .card:hover {
+  background: #2d2d2d !important;
+  border-color: #ffb347 !important;
+  box-shadow: 0 6px 18px rgba(255,179,71,0.13);
+  transform: translateY(-3px) scale(1.01);
+  color: #ffb347;
+}
+@media (max-width: 700px) {
+  .home-cards .card {
+    min-width: 90vw;
+    max-width: 98vw;
+    min-height: 60px;
+    max-height: 100px;
+    font-size: 1em;
+    padding: 16px 4vw;
+  }
+}
+
+/* Style pour la section actualités */
+.news {
+  background: rgba(34,34,34,0.85);
+  border-radius: 14px;
+  max-width: 600px;
+  margin: 40px auto 32px auto;
+  padding: 32px 24px 24px 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  color: #fff;
+}
+.news h2 {
+  color: #ff9800;
+  margin-bottom: 18px;
+}
+.news ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.news li {
+  font-size: 1.08em;
+  margin-bottom: 12px;
+  padding-left: 0.5em;
+}
+@media (max-width: 700px) {
+  .home-cards {
+    flex-direction: column;
+    gap: 16px;
+    max-width: 98vw;
+  }
+  .card {
+    min-width: 0;
+    width: 100%;
+    padding: 22px 10px;
+    font-size: 1em;
+  }
+  .news {
+    padding: 18px 6vw;
+    max-width: 98vw;
+  }
+}
+
+/*
+  @media permet d'appliquer des styles CSS seulement pour certains types d'écrans ou tailles d'appareils.
+  Par exemple, ici, les styles à l'intérieur de @media (max-width: 700px) ne s'appliquent que si l'écran fait 700px de large ou moins (mobile/tablette).
+  Cela rend le site responsive, donc adapté à tous les écrans !
+*/
+@media (max-width: 700px) {
+  .minecraft-section, .hero {
+    padding: 20px 5px;
+    font-size: 1rem;
+  }
+  .minecraft-section ul, .minecraft-section ol {
+    max-width: 98vw;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+  }
+  .minecraft-section ul li img {
+    max-width: 98vw;
+  }
+}
+
+/* Style pour le sommaire Minecraft */
+.mc-summary {
+  background: rgba(34,34,34,0.85);
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 32px auto 32px auto;
+  padding: 18px 20px 10px 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  color: #fff;
+}
+.mc-summary h2 {
+  color: #ff9800;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+.mc-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+.mc-summary li {
+  margin: 0;
+}
+.mc-summary a {
+  color: #ff9800 !important;
+  background: none;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.mc-summary a:hover {
+  background: #ff9800;
+  color: #fff !important;
+}
+.minecraft-section {
+  background: rgba(34, 34, 34, 0.93);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(255,152,0,0.13);
+  max-width: 900px;
+  margin: 36px auto 32px auto;
+  padding: 36px 28px 28px 28px;
+  text-align: center;
+  border: 2px solid #ff9800;
+}
+.minecraft-section h2 {
+  color: #ff9800;
+  margin-bottom: 18px;
+  font-size: 1.25em;
+  font-weight: bold;
+}
+.minecraft-section .mc-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+  margin: 32px 0 24px 0;
+}
+.minecraft-section .mc-card {
+  background: #232526;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+  padding: 28px 22px 18px 22px;
+  min-width: 180px;
+  max-width: 220px;
+  flex: 1 1 200px;
+  text-align: center;
+  color: #fff;
+  transition: transform 0.18s, box-shadow 0.2s;
+}
+.minecraft-section .mc-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 6px 24px rgba(255,152,0,0.18);
+}
+.minecraft-section .mc-card h3 {
+  color: #ff9800;
+  margin: 14px 0 10px 0;
+  font-size: 1.18em;
+}
+.minecraft-section .mc-card p {
+  font-size: 1em;
+  color: #e0e0e0;
+}
+.minecraft-section .mc-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #222;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.13);
+  margin-bottom: 8px;
+}
+@media (max-width: 900px) {
+  .minecraft-section, .mc-summary.card {
+    max-width: 98vw;
+    padding: 12px 2vw;
+  }
+  .minecraft-section .mc-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .minecraft-section .mc-card {
+    max-width: 98vw;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Style dédié à la section map pour une intégration visuelle moderne et responsive */
+.map-section {
+  background: rgba(34,34,34,0.93);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(255,152,0,0.13);
+  max-width: 900px;
+  margin: 36px auto 32px auto;
+  padding: 36px 28px 28px 28px;
+  text-align: center;
+  border: 2.5px solid #ff9800;
+}
+.map-section h2 {
+  color: #ff9800;
+  margin-bottom: 18px;
+  font-size: 1.25em;
+  font-weight: bold;
+}
+.map-section .btn-primary {
+  margin: 0 8px 24px 8px;
+  font-size: 1em;
+  padding: 10px 22px;
+}
+.map-section iframe {
+  border: 2px solid #222;
+  border-radius: 12px;
+  background: #fff;
+  min-height: 300px;
+  margin-bottom: 24px;
+  width: 95%;
+  max-width: 100%;
+}
+.map-section p {
+  color: #f5f5f5;
+  font-size: 1em;
+}
+.map-section a {
+  color: #ff9800;
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  .map-section {
+    max-width: 98vw;
+    padding: 12px 2vw;
+  }
+  .map-section iframe {
+    width: 98vw;
+    min-width: 0;
+  }
+}
+
+/* Centrage et largeur confortable pour les sections principales download et contact */
+.download-section.card,
+.contact-form.card {
+  max-width: 480px;
+  margin: 40px auto 32px auto;
+  padding: 32px 28px;
+  background: rgba(30,30,30,0.98);
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+  border: 1.5px solid #ff9800;
+  color: #fff;
+}
+
+.download-section.card h2,
+.contact-form.card h2 {
+  color: #ff9800;
+  margin-bottom: 18px;
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+/* Correction du style server : cartes serveurs et infos pratiques */
+.server-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin: 40px auto 32px auto;
+  max-width: 1100px;
+}
+.server-info.card {
+  background: #232526;
+  border: 1.5px solid #ff9800;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.10);
+  border-radius: 10px;
+  max-width: 420px;
+  margin: 32px auto 24px auto;
+  padding: 22px 18px 16px 18px;
+  text-align: left;
+}
+.server-info.card h2 {
+  color: #ff9800;
+  margin-bottom: 12px;
+  font-size: 1.15em;
+  font-weight: bold;
+}
+.server-info.card .info-block {
+  font-size: 1em;
+  line-height: 1.6;
+}
+.server-info.card .info-block p {
+  margin-bottom: 8px;
+}
+.server-info.card .ip {
+  font-family: 'Fira Mono', 'Consolas', monospace;
+  background: #232526;
+  color: #ff9800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 1em;
+}
+@media (max-width: 900px) {
+  .server-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .card {
+    min-width: 90vw;
+    max-width: 98vw;
+    padding: 32px 8vw 28px 8vw;
+  }
+  .server-info.card {
+    max-width: 98vw;
+    padding: 12px 4vw;
+  }
+}
+
+/* Réduction de la taille des images serveurs sur la page server */
+.server-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+}
+.card .server-img[alt="Serveur Créatif"] {
+  width: 110px;
+  height: 110px;
+  max-width: 130px;
+  max-height: 130px;
+  margin-bottom: 14px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+}
+@media (max-width: 700px) {
+  .server-img {
+    width: 60px;
+    height: 60px;
+  }
+  .card .server-img[alt="Serveur Créatif"] {
+    width: 80px;
+    height: 80px;
+    max-width: 100px;
+    max-height: 100px;
+  }
+}
+
+/* Style harmonisé pour les pages index (inscription) et login */
+.index-form, .login-form, .contact-form {
+  background: rgba(34, 34, 34, 0.97);
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(255,152,0,0.13);
+  max-width: 400px;
+  margin: 60px auto 32px auto;
+  padding: 32px 24px 24px 24px;
+  text-align: center;
+  border: 1.5px solid #ff9800;
+}
+.index-form h2, .login-form h2, .contact-form h2 {
+  color: #ff9800;
+  margin-bottom: 18px;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+.index-form input,
+.login-form input,
+.contact-form input,
+.index-form label,
+.login-form label,
+.contact-form label {
+  font-size: 1em;
+}
+.index-form input[type="text"],
+.index-form input[type="password"],
+.login-form input[type="text"],
+.login-form input[type="password"],
+.contact-form input[type="text"],
+.contact-form input[type="password"] {
+  width: 95%;
+  padding: 12px 10px;
+  border-radius: 7px;
+  border: 1.2px solid #ff9800;
+  margin-bottom: 14px;
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+}
+.index-form input[type="submit"],
+.login-form input[type="submit"],
+.contact-form input[type="submit"] {
+  background: #ff9800;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 0;
+  width: 100%;
+  font-size: 1.08em;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(255,152,0,0.10);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.index-form input[type="submit"]:hover,
+.login-form input[type="submit"]:hover,
+.contact-form input[type="submit"]:hover {
+  background: #e67c00;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .index-form, .login-form, .contact-form {
+    max-width: 98vw;
+    padding: 14px 2vw;
+  }
+}
